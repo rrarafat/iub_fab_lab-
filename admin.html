@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | IUB FAB LAB</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+ <style>
+        :root {
+          --primary-blue: #2C3E94;
+          --accent-orange: #F7931E;
+          --accent-purple: #8E44AD;
+          --bg-light: #F4EDE5;
+        }
+
+        body {
+          background-color: var(--bg-light) !important;
+        }
+
+        .sidebar {
+          transition: all 0.3s;
+          background-color: var(--primary-blue) !important;
+          color: #fff !important;
+        }
+
+        .sidebar a {
+          color: #fff !important;
+        }
+
+        .sidebar a:hover {
+          background-color: var(--accent-purple) !important;
+          color: #fff !important;
+        }
+
+        .active-nav-item {
+          background-color: var(--accent-purple) !important;
+          color: white !important;
+        }
+
+        .notification-badge {
+          position: absolute;
+          top: -5px;
+          right: -5px;
+          background-color: var(--accent-orange) !important;
+          color: #fff !important;
+        }
+
+        header {
+          border-bottom: 2px solid var(--primary-blue) !important;
+        }
+
+        h1, h2 {
+          color: var(--primary-blue) !important;
+        }
+
+        /* Buttons & links */
+        button,
+        .text-indigo-600,
+        .text-indigo-800,
+        .text-indigo-900 {
+          color: var(--accent-orange) !important;
+        }
+
+        button:hover,
+        a:hover {
+          color: #e68314 !important;
+        }
+
+        /* Status badges in tables */
+        .bg-green-100, .text-green-800 { 
+          background-color: #D1E7DD !important; 
+          color: #1B5E20 !important; 
+        }
+
+        .bg-yellow-100, .text-yellow-800 { 
+          background-color: #FFF4E5 !important; 
+          color: #E67E22 !important; 
+        }
+
+        .bg-blue-100, .text-blue-800 { 
+          background-color: #EAF0FA !important; 
+          color: var(--primary-blue) !important; 
+        }
+
+        /* Icons background */
+        .bg-indigo-100, .text-indigo-600 { 
+          background-color: #EAF0FA !important; 
+          color: var(--primary-blue) !important; 
+        }
+
+        .bg-purple-100, .text-purple-600 { 
+          background-color: #F3E5F5 !important; 
+          color: var(--accent-purple) !important; 
+        }
+
+        .bg-red-100, .text-red-600 { 
+          background-color: #FDEDEC !important; 
+          color: #C0392B !important; 
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="sidebar bg-white w-64 border-r border-gray-200 flex-shrink-0">
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <img src="http://static.photos/people/200x200/12" alt="Admin" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-medium">Admin User</p>
+                        <p class="text-sm text-gray-500">Administrator</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="p-4 space-y-1">
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md active-nav-item">
+                    <i data-feather="home" class="w-5 h-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="clipboard" class="w-5 h-5 mr-3"></i>
+                    Approvals
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="box" class="w-5 h-5 mr-3"></i>
+                    Equipment
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="users" class="w-5 h-5 mr-3"></i>
+                    Users
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="bar-chart-2" class="w-5 h-5 mr-3"></i>
+                    Reports
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="settings" class="w-5 h-5 mr-3"></i>
+                    System Settings
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="bell" class="w-5 h-5 mr-3"></i>
+                    Notifications
+                    <span class="notification-badge bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">8</span>
+                </a>
+            </nav>
+            
+            <div class="absolute bottom-0 w-64 p-4 border-t border-gray-200">
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="log-out" class="w-5 h-5 mr-3"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <header class="bg-white shadow-sm">
+                <div class="px-6 py-4 flex justify-between items-center">
+                    <h1 class="text-xl font-semibold text-gray-800">Admin Dashboard</h1>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <i data-feather="bell" class="w-6 h-6 text-gray-500 cursor-pointer"></i>
+                            <span class="notification-badge bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">8</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img src="http://static.photos/people/200x200/12" alt="Admin" class="w-8 h-8 rounded-full">
+                            <span class="text-sm font-medium">Admin User</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Pending Approvals</p>
+                                <h3 class="text-2xl font-bold">5</h3>
+                            </div>
+                            <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                                <i data-feather="clock" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Total Equipment</p>
+                                <h3 class="text-2xl font-bold">87</h3>
+                            </div>
+                            <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                                <i data-feather="box" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Active Users</p>
+                                <h3 class="text-2xl font-bold">142</h3>
+                            </div>
+                            <div class="p-3 rounded-full bg-green-100 text-green-600">
+                                <i data-feather="users" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Overdue Items</p>
+                                <h3 class="text-2xl font-bold">3</h3>
+                            </div>
+                            <div class="p-3 rounded-full bg-red-100 text-red-600">
+                                <i data-feather="alert-triangle" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pending Admin Approvals -->
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-semibold">Pending Admin Approvals</h2>
+                        <button class="text-sm text-indigo-600 hover:text-indigo-800">View All</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Equipment</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Faculty</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Request Date</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="http://static.photos/people/200x200/13" alt="">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">John Doe</div>
+                                                <div class="text-sm text-gray-500">ID: 2023-001</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">CNC Machine</div>
+                                        <div class="text-sm text-gray-500">ID: CNC-002</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Dr. Sarah Smith</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5 days</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-green-600 hover:text-green-900 mr-3">Approve</button>
+                                        <button class="text-red-600 hover:text-red-900">Reject</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="http://static.photos/people/200x200/14" alt="">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Jane Smith</div>
+                                                <div class="text-sm text-gray-500">ID: 2023-002</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Laser Cutter</div>
+                                        <div class="text-sm text-gray-500">ID: LSR-005</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Prof. David Lee</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">11 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">7 days</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-green-600 hover:text-green-900 mr-3">Approve</button>
+                                        <button class="text-red-600 hover:text-red-900">Reject</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="http://static.photos/people/200x200/15" alt="">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Mike Johnson</div>
+                                                <div class="text-sm text-gray-500">ID: 2023-003</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">3D Printer</div>
+                                        <div class="text-sm text-gray-500">ID: PRT-003</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Dr. Emily Chen</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3 days</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-green-600 hover:text-green-900 mr-3">Approve</button>
+                                        <button class="text-red-600 hover:text-red-900">Reject</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Equipment Management -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Equipment Status</h2>
+                            <button class="text-sm text-indigo-600 hover:text-indigo-800">Manage</button>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-900">Available</span>
+                                        <span class="text-sm font-medium text-gray-900">42 items</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-green-600 h-2.5 rounded-full" style="width: 48%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-900">Checked Out</span>
+                                        <span class="text-sm font-medium text-gray-900">32 items</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: 37%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-900">Reserved</span>
+                                        <span class="text-sm font-medium text-gray-900">8 items</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-yellow-600 h-2.5 rounded-full" style="width: 9%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-900">Maintenance</span>
+                                        <span class="text-sm font-medium text-gray-900">5 items</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-red-600 h-2.5 rounded-full" style="width: 6%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Quick Actions</h2>
+                        </div>
+                        <div class="p-6 grid grid-cols-2 gap-4">
+                            <button class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                                <div class="p-3 rounded-full bg-indigo-100 text-indigo-600 mb-2">
+                                    <i data-feather="plus" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-medium">Add Equipment</span>
+                            </button>
+                            <button class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                                <div class="p-3 rounded-full bg-green-100 text-green-600 mb-2">
+                                    <i data-feather="user-plus" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-medium">Add User</span>
+                            </button>
+                            <button class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                                <div class="p-3 rounded-full bg-blue-100 text-blue-600 mb-2">
+                                    <i data-feather="file-text" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-medium">Generate Report</span>
+                            </button>
+                            <button class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                                <div class="p-3 rounded-full bg-purple-100 text-purple-600 mb-2">
+                                    <i data-feather="settings" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm font-medium">System Settings</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-semibold">Recent System Activity</h2>
+                        <button class="text-sm text-indigo-600 hover:text-indigo-800">View All</button>
+                    </div>
+                    <div class="divide-y divide-gray-200">
+                        <div class="p-4 hover:bg-gray-50">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                    <i data-feather="check-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Approved booking for arafat (3D Printer)</p>
+                                    <p class="text-sm text-gray-500">Today, 10:45 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-50">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+                                    <i data-feather="x-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Rejected booking for roja (Laser Cutter)</p>
+                                    <p class="text-sm text-gray-500">Today, 09:30 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-50">
+                            <div class="flex items-start">
+                                <div class="flex-s
+</body>
+</html>

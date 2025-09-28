@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student| IUB FAB LAB</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        :root {
+          --primary-blue: #2C3E94;
+          --accent-orange: #F7931E;
+          --accent-purple: #8E44AD;
+          --bg-light: #F4EDE5;
+        }
+
+        body {
+          background-color: var(--bg-light) !important;
+        }
+
+        .sidebar {
+          transition: all 0.3s;
+          background-color: var(--primary-blue) !important;
+          color: #fff !important;
+        }
+
+        .sidebar a {
+          color: #fff !important;
+        }
+
+        .sidebar a:hover {
+          background-color: var(--accent-purple) !important;
+          color: #fff !important;
+        }
+
+        .active-nav-item {
+          background-color: var(--accent-purple) !important;
+          color: white !important;
+        }
+
+        .notification-badge {
+          position: absolute;
+          top: -5px;
+          right: -5px;
+          background-color: var(--accent-orange) !important;
+          color: #fff !important;
+        }
+
+        header {
+          border-bottom: 2px solid var(--primary-blue) !important;
+        }
+
+        h1, h2 {
+          color: var(--primary-blue) !important;
+        }
+
+        /* Buttons & links */
+        button,
+        .text-indigo-600,
+        .text-indigo-800,
+        .text-indigo-900 {
+          color: var(--accent-orange) !important;
+        }
+
+        button:hover,
+        a:hover {
+          color: #e68314 !important;
+        }
+
+        /* Status badges in tables */
+        .bg-green-100, .text-green-800 { 
+          background-color: #D1E7DD !important; 
+          color: #1B5E20 !important; 
+        }
+
+        .bg-yellow-100, .text-yellow-800 { 
+          background-color: #FFF4E5 !important; 
+          color: #E67E22 !important; 
+        }
+
+        .bg-blue-100, .text-blue-800 { 
+          background-color: #EAF0FA !important; 
+          color: var(--primary-blue) !important; 
+        }
+
+        /* Icons background */
+        .bg-indigo-100, .text-indigo-600 { 
+          background-color: #EAF0FA !important; 
+          color: var(--primary-blue) !important; 
+        }
+
+        .bg-purple-100, .text-purple-600 { 
+          background-color: #F3E5F5 !important; 
+          color: var(--accent-purple) !important; 
+        }
+
+        .bg-red-100, .text-red-600 { 
+          background-color: #FDEDEC !important; 
+          color: #C0392B !important; 
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="sidebar bg-white w-64 border-r border-gray-200 flex-shrink-0">
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <img src="http://static.photos/people/200x200/1" alt="Student" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-medium">arafat rahman</p>
+                        <p class="text-sm text-gray-500">Student</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="p-4 space-y-1">
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md active-nav-item">
+                    <i data-feather="home" class="w-5 h-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="box" class="w-5 h-5 mr-3"></i>
+                    Equipment
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="calendar" class="w-5 h-5 mr-3"></i>
+                    Bookings
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="clock" class="w-5 h-5 mr-3"></i>
+                    History
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="bell" class="w-5 h-5 mr-3"></i>
+                    Notifications
+                    <span class="notification-badge text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                </a>
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="settings" class="w-5 h-5 mr-3"></i>
+                    Settings
+                </a>
+            </nav>
+            
+            <div class="absolute bottom-0 w-64 p-4 border-t border-gray-200">
+                <a href="#" class="flex items-center px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100">
+                    <i data-feather="log-out" class="w-5 h-5 mr-3"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <header class="bg-white shadow-sm">
+                <div class="px-6 py-4 flex justify-between items-center">
+                    <h1 class="text-xl font-semibold text-gray-800">Student</h1>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <i data-feather="bell" class="w-6 h-6 text-gray-500 cursor-pointer"></i>
+                            <span class="notification-badge text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img src="http://static.photos/people/200x200/1" alt="Student" class="w-8 h-8 rounded-full">
+                            <span class="text-sm font-medium">arafat rahman</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Active Bookings</p>
+                                <h3 class="text-2xl font-bold">5</h3>
+                            </div>
+                            <div class="p-3 rounded-full bg-indigo-100 text-indigo-600">
+                                <i data-feather="calendar" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Pending Approvals</p>
+                                <h3 class="text-2xl font-bold">2</h3>
+                            </div>
+                            <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                                <i data-feather="clock" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500">Total Equipment Used</p>
+                                <h3 class="text-2xl font-bold">12</h3>
+                            </div>
+                            <div class="p-3 rounded-full bg-green-100 text-green-600">
+                                <i data-feather="box" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Bookings -->
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-semibold">Recent Bookings</h2>
+                        <button class="text-sm">View All</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Equipment</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Booking Date</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Due Date</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="http://static.photos/technology/200x200/2" alt="">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">3D Printer</div>
+                                                <div class="text-sm text-gray-500">ID: PRT-001</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">15 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">22 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Checked Out</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#">Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="http://static.photos/technology/200x200/3" alt="">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Laser Cutter</div>
+                                                <div class="text-sm text-gray-500">ID: LSR-005</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">17 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending Faculty</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#">Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full" src="http://static.photos/technology/200x200/4" alt="">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Oscilloscope</div>
+                                                <div class="text-sm text-gray-500">ID: OSC-012</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">05 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12 Oct 2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Pending Admin</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#">Details</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Equipment Categories -->
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold mb-4">Browse Equipment Categories</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-lg shadow overflow-hidden cursor-pointer hover:shadow-md transition-shadow">
+                            <div class="p-4">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-100 text-indigo-600 mb-3">
+                                    <i data-feather="cpu" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-sm font-medium text-gray-900 text-center">Electronics</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow overflow-hidden cursor-pointer hover:shadow-md transition-shadow">
+                            <div class="p-4">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-100 text-green-600 mb-3">
+                                    <i data-feather="tool" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-sm font-medium text-gray-900 text-center">Mechanical</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow overflow-hidden cursor-pointer hover:shadow-md transition-shadow">
+                            <div class="p-4">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-3">
+                                    <i data-feather="eye" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-sm font-medium text-gray-900 text-center">Optical</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow overflow-hidden cursor-pointer hover:shadow-md transition-shadow">
+                            <div class="p-4">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-purple-100 text-purple-600 mb-3">
+                                    <i data-feather="printer" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-sm font-medium text-gray-900 text-center">3D Printing</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-semibold">Recent Notifications</h2>
+                        <button class="text-sm">View All</button>
+                    </div>
+                    <div class="divide-y divide-gray-200">
+                        <div class="p-4 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
+                                    <i data-feather="check-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Your booking for 3D Printer has been approved</p>
+                                    <p class="text-sm text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                                    <i data-feather="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Laser Cutter request pending faculty approval</p>
+                                    <p class="text-sm text-gray-500">5 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+                                    <i data-feather="alert-triangle" class="w-5 h-5"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">Equipment return deadline approaching for Oscilloscope</p>
+                                    <p class="text-sm text-gray-500">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        feather.replace();
+        AOS.init();
+    </script>
+</body>
+</html>
